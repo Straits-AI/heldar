@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build
 
 # Pinned runtime base: concrete minor.patch tag + multi-arch index @sha256 digest.
-FROM nginx:1.31.5-alpine@sha256:72ba65eb42c10344912a84ff42408db7d34f2feb642204570ab8fc5ffd29f1d3
+FROM nginx:1.31.10-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 # util-linux in this base still carries six fixable HIGHs (TOCTOU in mount, nosuid/noexec bypass)
 # that the image scan flags. The nginx tag is digest-pinned, so the STARTING point stays exactly
 # reproducible; this floats only Alpine's security patches forward from it, which is the one thing
